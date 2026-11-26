@@ -1,0 +1,34 @@
+.floating-layer {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.floating-heart {
+  position: absolute;
+  left: var(--left);
+  bottom: -12%;
+  font-size: var(--size);
+  line-height: 1;
+  opacity: 0;
+  animation: float-up var(--duration) linear var(--delay) infinite;
+  filter: drop-shadow(0 4px 6px rgba(255, 120, 160, 0.18));
+}
+
+@keyframes float-up {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 8vh, 0) rotate(-12deg) scale(0.85);
+  }
+  12% {
+    opacity: var(--opacity);
+  }
+  50% {
+    transform: translate3d(var(--drift), -52vh, 0) rotate(10deg) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(calc(var(--drift) * -0.4), -118vh, 0) rotate(-8deg) scale(0.9);
+  }
+}

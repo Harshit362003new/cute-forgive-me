@@ -1,0 +1,91 @@
+.btn {
+  appearance: none;
+  -webkit-tap-highlight-color: transparent;
+  cursor: pointer;
+  width: 100%;
+  min-height: 56px;
+  border-radius: 999px;
+  padding: 15px 22px;
+  font-family: "Nunito Variable", Nunito, "Segoe UI", sans-serif;
+  font-weight: 800;
+  line-height: 1.25;
+  text-wrap: balance;
+  text-align: center;
+  user-select: none;
+  transition:
+    transform 0.18s ease,
+    box-shadow 0.18s ease,
+    background 0.18s ease;
+}
+
+.btn:focus-visible {
+  outline: 3px solid #7a1048;
+  outline-offset: 3px;
+}
+
+.btn:active {
+  transform: translateY(1px) scale(0.97);
+}
+
+.btn-forgive {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  color: #fff;
+  font-size: 1.2rem;
+  border: none;
+  background: linear-gradient(180deg, #e21870 0%, #d81b60 42%, #ad1457 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.45),
+    0 12px 26px rgba(216, 27, 96, 0.34);
+}
+
+.btn-forgive::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(
+    110deg,
+    transparent 32%,
+    rgba(255, 255, 255, 0.38) 48%,
+    transparent 64%
+  );
+  transform: translateX(-130%);
+  animation: sheen 3.8s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.btn-angry {
+  color: #9d1454;
+  font-size: 1.02rem;
+  background: linear-gradient(180deg, #fff 0%, #fff5f8 100%);
+  border: 2px solid #ff9ec6;
+  box-shadow: 0 8px 18px rgba(255, 150, 186, 0.22);
+}
+
+@media (hover: hover) {
+  .btn-forgive:hover {
+    transform: translateY(-3px) scale(1.025);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.5),
+      0 16px 30px rgba(216, 27, 96, 0.42);
+  }
+
+  .btn-angry:hover {
+    transform: translateY(-3px);
+    background: #ffe8f1;
+    box-shadow: 0 12px 22px rgba(255, 150, 186, 0.32);
+  }
+}
+
+@keyframes sheen {
+  0%,
+  58% {
+    transform: translateX(-130%);
+  }
+  82%,
+  100% {
+    transform: translateX(130%);
+  }
+}

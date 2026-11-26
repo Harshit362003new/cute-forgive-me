@@ -1,0 +1,277 @@
+.teddy-scene {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  --orbit: 124px;
+}
+
+.teddy-pivot {
+  position: relative;
+  width: min(250px, 68vw);
+  height: min(300px, 80vw);
+  display: grid;
+  place-items: center;
+}
+
+.teddy-pivot::before {
+  content: "";
+  position: absolute;
+  width: 118%;
+  height: 86%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.96) 0%, rgba(255, 255, 255, 0) 70%);
+  z-index: 0;
+}
+
+.teddy-svg {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  filter: drop-shadow(0 16px 18px rgba(214, 110, 150, 0.18));
+}
+
+.teddy-bob {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+  animation: bob 3.4s ease-in-out infinite;
+}
+
+.teddy-heart {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: heartbeat 1.15s ease-in-out infinite;
+}
+
+.teddy-eye {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: blink 4.6s infinite;
+}
+
+.eye-delay {
+  animation-delay: 0.06s;
+}
+
+.blush {
+  fill: #ff8fb5;
+  opacity: 0.72;
+  animation: blush 3.2s ease-in-out infinite;
+}
+
+.brow,
+.mouth,
+.happy-eye {
+  fill: none;
+  stroke: #c96b84;
+  stroke-width: 3.4;
+  stroke-linecap: round;
+}
+
+.happy-eye,
+.brow {
+  stroke: #5c3a42;
+  stroke-width: 4;
+}
+
+.mouth {
+  stroke-width: 3;
+}
+
+.ground-shadow {
+  fill: rgba(190, 70, 110, 0.16);
+}
+
+.tear {
+  opacity: 0.95;
+  animation: tear-glow 2.4s ease-in-out infinite;
+}
+
+.tear-drip {
+  animation: drip 1.5s ease-in infinite;
+}
+
+.tear-delay .tear-drip {
+  animation-delay: 0.55s;
+}
+
+.orbit {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  animation: spin 22s linear infinite;
+}
+
+.orbit-slot {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 0;
+  height: 0;
+  transform: rotate(var(--a)) translateY(calc(var(--orbit) * -1));
+}
+
+.orbit-upright {
+  display: block;
+  transform: rotate(calc(var(--a) * -1)) translate(-50%, -50%);
+}
+
+.orbit-heart-face {
+  display: block;
+  font-size: var(--heart-size, 16px);
+  line-height: 1;
+  animation: counterspin 22s linear infinite;
+  filter: drop-shadow(0 2px 2px rgba(255, 90, 140, 0.28));
+}
+
+.cloud {
+  position: relative;
+  z-index: 0;
+  width: 176px;
+  height: 42px;
+  margin-top: -34px;
+  background: #fff;
+  border-radius: 999px;
+  box-shadow: 0 14px 24px rgba(232, 120, 160, 0.18);
+}
+
+.cloud::before,
+.cloud::after {
+  content: "";
+  position: absolute;
+  background: #fff;
+  border-radius: 50%;
+}
+
+.cloud::before {
+  width: 62px;
+  height: 62px;
+  left: 26px;
+  bottom: 12px;
+}
+
+.cloud::after {
+  width: 84px;
+  height: 84px;
+  right: 22px;
+  bottom: 10px;
+}
+
+.teddy-popup .teddy-pivot {
+  width: min(280px, 74vw);
+  height: min(320px, 84vw);
+}
+
+@keyframes bob {
+  0%,
+  100% {
+    transform: translateY(0) scale(1, 1);
+  }
+  50% {
+    transform: translateY(-8px) scale(1.018, 1.028);
+  }
+}
+
+@keyframes heartbeat {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  18% {
+    transform: scale(1.16);
+  }
+  36% {
+    transform: scale(0.96);
+  }
+  54% {
+    transform: scale(1.1);
+  }
+}
+
+@keyframes blink {
+  0%,
+  42%,
+  48%,
+  100% {
+    transform: scaleY(1);
+  }
+  45% {
+    transform: scaleY(0.08);
+  }
+}
+
+@keyframes blush {
+  0%,
+  100% {
+    opacity: 0.55;
+  }
+  50% {
+    opacity: 0.95;
+  }
+}
+
+@keyframes tear-glow {
+  0%,
+  100% {
+    opacity: 0.8;
+    transform: translateY(0);
+  }
+  50% {
+    opacity: 1;
+    transform: translateY(2px);
+  }
+}
+
+@keyframes drip {
+  0% {
+    transform: translateY(0);
+    opacity: 0;
+  }
+  12% {
+    opacity: 1;
+  }
+  55% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(18px);
+    opacity: 0;
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes counterspin {
+  to {
+    transform: rotate(-360deg);
+  }
+}
+
+@media (max-width: 420px) {
+  .teddy-scene {
+    --orbit: 102px;
+  }
+}
+
+@media (max-height: 740px) {
+  .teddy-pivot {
+    width: min(210px, 58vw);
+    height: min(250px, 64vw);
+  }
+
+  .teddy-scene {
+    --orbit: 96px;
+  }
+
+  .cloud {
+    margin-top: -28px;
+    transform: scale(0.9);
+  }
+}

@@ -1,0 +1,151 @@
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  padding:
+    max(24px, env(safe-area-inset-top))
+    max(18px, env(safe-area-inset-right))
+    max(28px, env(safe-area-inset-bottom))
+    max(18px, env(safe-area-inset-left));
+  background-color: #ffc2dc;
+  background-image: radial-gradient(circle at 50% 36%, #fff8fb 0%, #ffd9ea 40%, #ffb3d4 100%);
+  animation: overlay-in 0.45s ease both;
+}
+
+.overlay:focus {
+  outline: none;
+}
+
+.overlay-angry {
+  background-color: #ffb0d2;
+  background-image: radial-gradient(circle at 50% 34%, #fff6fa 0%, #ffd0e4 32%, #ff9ec6 100%);
+}
+
+.overlay .decorations,
+.overlay .floating-layer {
+  position: absolute;
+  inset: 0;
+}
+
+.popup-burst {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.particle {
+  position: absolute;
+  left: 50%;
+  top: 42%;
+  font-size: var(--size);
+  line-height: 1;
+  opacity: 0;
+  animation: burst 1.25s cubic-bezier(0.12, 0.72, 0.28, 1) var(--delay) forwards;
+}
+
+.overlay-angry .particle {
+  animation-duration: 1.85s;
+}
+
+.popup-content {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  animation: pop-in 0.72s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.popup-message {
+  margin: 8px 0 0;
+  max-width: min(92vw, 18em);
+  text-align: center;
+  font-family: "Fredoka Variable", Fredoka, "Trebuchet MS", "Segoe UI", sans-serif;
+  font-weight: 600;
+  font-size: clamp(1.7rem, 5.4vw, 2.8rem);
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+  color: #9c1248;
+  text-wrap: balance;
+  text-shadow:
+    0 1px 0 #fff,
+    0 10px 24px rgba(255, 255, 255, 0.45);
+  animation: pop-in 0.8s 0.08s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.popup-close {
+  position: absolute;
+  z-index: 4;
+  top: max(14px, env(safe-area-inset-top));
+  right: max(14px, env(safe-area-inset-right));
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 16px;
+  border: none;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.82);
+  color: #9c1248;
+  font-family: "Nunito Variable", Nunito, "Segoe UI", sans-serif;
+  font-weight: 800;
+  font-size: 0.95rem;
+  cursor: pointer;
+  box-shadow: 0 8px 18px rgba(214, 70, 120, 0.16);
+}
+
+.popup-close:hover {
+  background: #fff;
+}
+
+.popup-close:focus-visible {
+  outline: 3px solid #7a1048;
+  outline-offset: 3px;
+}
+
+@keyframes overlay-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes pop-in {
+  0% {
+    opacity: 0;
+    transform: translateY(28px) scale(0.86);
+  }
+  68% {
+    opacity: 1;
+    transform: translateY(-6px) scale(1.035);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes burst {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.25) rotate(0deg);
+  }
+  16% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(calc(-50% + var(--x)), calc(-50% + var(--y))) scale(1) rotate(var(--rot));
+  }
+}
+
+@media (max-width: 640px) {
+  .popup-message {
+    max-width: min(92vw, 12em);
+  }
+}

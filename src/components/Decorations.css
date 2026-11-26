@@ -1,0 +1,66 @@
+.decorations {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.flower {
+  position: absolute;
+  width: 86px;
+  height: 86px;
+  transform-origin: 50% 80%;
+  animation: sway var(--duration, 5.5s) ease-in-out var(--delay, 0s) infinite;
+  filter: drop-shadow(0 8px 8px rgba(255, 140, 180, 0.18));
+}
+
+.f1 { top: 6%; left: 3%; width: 104px; height: 104px; }
+.f2 { top: 9%; right: 4%; width: 78px; height: 78px; }
+.f3 { bottom: 8%; left: 4%; width: 92px; height: 92px; }
+.f4 { bottom: 7%; right: 3%; width: 112px; height: 112px; }
+.f5 { top: 42%; left: 0; width: 58px; height: 58px; }
+.f6 { bottom: 34%; right: 0; width: 64px; height: 64px; }
+
+.sparkle {
+  position: absolute;
+  width: var(--size, 14px);
+  height: var(--size, 14px);
+  animation: twinkle 2.8s ease-in-out var(--delay, 0s) infinite;
+}
+
+@keyframes sway {
+  0%,
+  100% {
+    transform: rotate(-8deg);
+  }
+  50% {
+    transform: rotate(8deg);
+  }
+}
+
+@keyframes twinkle {
+  0%,
+  100% {
+    opacity: 0.25;
+    transform: scale(0.65) rotate(0deg);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1) rotate(16deg);
+  }
+}
+
+@media (max-width: 700px) {
+  .f5,
+  .f6 {
+    display: none;
+  }
+
+  .f1,
+  .f2,
+  .f3,
+  .f4 {
+    width: 68px;
+    height: 68px;
+  }
+}
